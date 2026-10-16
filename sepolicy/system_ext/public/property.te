@@ -1,0 +1,7 @@
+# Properties stock labels in its system_ext policy. The stock vendor policy
+# lets rild read or set all four, so they have to be public. Unlabelled, they
+# read as default_prop, which rild may neither read nor set.
+# Face unlock's device_config flags. system_server syncs them from DeviceConfig
+# and the stock vendor's hal_face_default reads them.
+# Labelled by stock's system_ext policy. The stock vendor lets system_app read
+# and set the fingerprint one, and vendor_init sets the setup wizard one.

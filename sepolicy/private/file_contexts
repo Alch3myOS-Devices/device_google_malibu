@@ -1,0 +1,1 @@
+/(system_ext|system/system_ext)/bin/backup_ota_log\.sh    u:object_r:backup_ota_log_exec:s0
