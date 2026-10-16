@@ -1,0 +1,4 @@
+# The UFS partitions backup_ota_log.sh copies the OTA logs to. Public, as on stock: the
+# system_ext policy that runs the script and the vendor policy both name them.
+type ufs_internal_block_device, dev_type;
+type fips_block_device, dev_type;

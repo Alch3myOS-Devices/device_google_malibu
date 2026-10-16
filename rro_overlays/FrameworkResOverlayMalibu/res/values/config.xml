@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    SPDX-FileCopyrightText: The LineageOS Project
+    SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- Framework values stock carries in overlays our build doesn't ship. The rest of
+         stock's framework-res product RRO is in each device's FrameworkResOverlayProduct*. -->
+
+    <!-- From stock MessagingReadRestrictionAllowlistOverlay.apk -->
+    <string-array name="config_messaging_read_restriction_allowlist" translatable="false">
+        <item>com.google.android.apps.pixel.relationships</item>
+        <item>com.google.android.contacts</item>
+    </string-array>
+
+    <!-- Play Protect's dynamic instrumentation consumer (OdadPrebuilt), from stock's
+         PixelConfigOverlayCommon; vendor/gms's copy lacks it, and empty discards events. -->
+    <string name="config_dynamicInstrumentationEventConsumer" translatable="false">com.google.android.odad/com.google.android.apps.miphone.odad.hb.HummingbirdEventService</string>
+
+    <!-- Pixel 11 has a native AoC DSP music detector; do not wrap SoundTrigger HAL in
+         SoftwareMusicHal (which wakes the mic and toggles AoC DSP modes while idle). -->
+    <bool name="config_supportsBackgroundMusicRecognition">false</bool>
+</resources>

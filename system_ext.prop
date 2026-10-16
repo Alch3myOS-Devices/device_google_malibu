@@ -1,0 +1,4 @@
+# CameraX & audio HAL vendor extensions
+ro.camerax.extensions.enabled=true
+ro.audio.ihaladaptervendorextension_enabled=true
+remote_provisioning.use_cert_processor=false
