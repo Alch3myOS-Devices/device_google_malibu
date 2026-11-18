@@ -273,3 +273,7 @@ PRODUCT_COPY_FILES += device/sample/etc/apns-full-conf.xml:$(TARGET_COPY_OUT_PRO
 
 # Properties
 TARGET_PRODUCT_PROP += device/google/malibu/product.prop
+
+# Android System Intelligence
+PRODUCT_PACKAGES += \
+    AmbientCueOverlay
