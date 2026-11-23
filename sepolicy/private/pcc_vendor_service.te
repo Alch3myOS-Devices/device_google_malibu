@@ -1,0 +1,3 @@
+allow pcc_component pcc_vendor_service:service_manager find;
+binder_call(pcc_component, pcc_vendor_server)
+binder_call(pcc_vendor_server, pcc_component)
