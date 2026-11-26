@@ -12,11 +12,15 @@ MALIBU_PATH := device/google/malibu
 # recovery rc never imports.
 TARGET_BOARD_PLATFORM := malibu
 
-# From the stock build the firmware comes from (CD1A.261005.003). Deliberately
-# ahead of the platform patch, and never below the firmware's level: it feeds
-# the AVB rollback index below.
-BOOT_SECURITY_PATCH := 2026-10-05
-VENDOR_SECURITY_PATCH := $(BOOT_SECURITY_PATCH)
+# The boot and init_boot patch level is this build's own security patch, a full
+# YYYY-MM-DD date. It feeds the AVB rollback index below and is what the bootloader
+# reports to KeyMint as boot_patch_level once the init_boot header carries none, so
+# it must be a real date (the RKP server refuses "20261100") and must never go down
+# between builds (KeyMint treats a lower level as a downgrade).
+BOOT_SECURITY_PATCH := $(PLATFORM_SECURITY_PATCH)
+# The vendor blobs are still from the stock build they were taken from
+# (CD1A.261005.003).
+VENDOR_SECURITY_PATCH := 2026-10-05
 
 # No 32-bit userspace on any family member.
 TARGET_ARCH := arm64
@@ -81,6 +85,11 @@ BOARD_MKBOOTIMG_ARGS += --header_version $(BOARD_BOOT_HEADER_VERSION)
 # Stock zeroes os_version in the boot header; a populated value claims a patch
 # level below what the device last ran and disagrees with the AVB footer.
 BOARD_MKBOOTIMG_ARGS += --os_version none --os_patch_level none
+# The same for init_boot, which only reads BOARD_MKBOOTIMG_INIT_ARGS. Its header
+# had the platform patch as year and month only, so the bootloader reported
+# boot_patch_level 20261100 (day 00): the RKP server rejects that as an invalid
+# date and issues no attestation keys, and the header disagreed with the AVB footer.
+BOARD_MKBOOTIMG_INIT_ARGS += --os_version none --os_patch_level none
 
 # Byte-identical across the family. boot_devices is what first-stage init
 # resolves /dev/block/by-name through.
