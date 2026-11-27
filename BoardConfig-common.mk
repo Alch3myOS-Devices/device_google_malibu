@@ -232,4 +232,10 @@ BOARD_SYSTEM_KERNEL_MODULES_LOAD := \
         $(shell cat $(MALIBU_PATH)/system_dlkm.modules.load))
 BOARD_SYSTEM_KERNEL_MODULES_BLOCKLIST_FILE := $(MALIBU_PATH)/system_dlkm.modules.blocklist
 
+ifneq ($(wildcard $(MALIBU_KERNEL_DIR)/vendor_kernel_boot.img),)
+ALCH3MY_PREBUILT_RADIO_IMAGES += $(MALIBU_KERNEL_DIR)/vendor_kernel_boot.img
+AB_OTA_PARTITIONS += vendor_kernel_boot
+BOARD_PACK_RADIOIMAGES += vendor_kernel_boot.img
+endif
+
 include $(MALIBU_PATH)/wifi/BoardConfig-wifi.mk
