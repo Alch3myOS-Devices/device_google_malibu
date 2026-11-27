@@ -94,7 +94,7 @@ BOARD_MKBOOTIMG_INIT_ARGS += --os_version none --os_patch_level none
 # Byte-identical across the family. boot_devices is what first-stage init
 # resolves /dev/block/by-name through.
 BOARD_KERNEL_CMDLINE := spmi_smartdv.load_sequential=1 regmap-goog-spmi.load_sequential=1
-BOARD_KERNEL_CMDLINE += max77779_pic.load_sequential=1 max77779_pmic_spmi.load_sequential=1
+BOARD_KERNEL_CMDLINE += max77779_pmic.load_sequential=1 max77779_pmic_spmi.load_sequential=1
 BOARD_KERNEL_CMDLINE += max77779_pmic_pinctrl.load_sequential=1
 BOARD_KERNEL_CMDLINE += samsung_dma_heap.gcma_skip_heaps=gcma_camera_internal
 BOARD_KERNEL_CMDLINE += dyndbg=\"func alloc_contig_dump_pages +p\"
