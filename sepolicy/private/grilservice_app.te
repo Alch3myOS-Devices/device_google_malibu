@@ -1,3 +1,7 @@
 typeattribute grilservice_app coredomain;
 app_domain(grilservice_app)
 net_domain(grilservice_app)
+
+# SCONE network agent: per-network TCP stats from sconed
+allow grilservice_app sconed_service:service_manager find;
+binder_call(grilservice_app, sconed)

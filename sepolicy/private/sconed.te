@@ -1,0 +1,13 @@
+type sconed, domain, coredomain;
+type sconed_exec, exec_type, file_type, system_file_type;
+type sconed_service, service_manager_type;
+
+init_daemon_domain(sconed)
+net_domain(sconed)
+binder_use(sconed)
+add_service(sconed, sconed_service)
+binder_call(sconed, grilservice_app)
+
+allow sconed self:global_capability_class_set { net_admin net_raw };
+allow sconed self:netlink_tcpdiag_socket { create_socket_perms_no_ioctl nlmsg_read };
+allow sconed proc_net_type:file r_file_perms;
