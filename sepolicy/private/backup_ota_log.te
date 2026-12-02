@@ -1,0 +1,12 @@
+# /system_ext/bin/backup_ota_log.sh. The vendor's init.storage.rc starts it at shutdown to copy
+# update_engine's logs onto the ufs_internal (or fips) partition. Stock's rules (gs-common
+# storage); without a domain init refused to start it.
+type backup_ota_log, domain, coredomain;
+type backup_ota_log_exec, exec_type, file_type, system_file_type;
+
+init_daemon_domain(backup_ota_log)
+
+allow backup_ota_log toolbox_exec:file execute_no_trans;
+allow backup_ota_log block_device:dir search;
+allow backup_ota_log { ufs_internal_block_device fips_block_device }:blk_file rw_file_perms;
+r_dir_file(backup_ota_log, update_engine_log_data_file)

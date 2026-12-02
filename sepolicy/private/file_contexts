@@ -1,1 +1,2 @@
 /(system_ext|system/system_ext)/bin/sconed    u:object_r:sconed_exec:s0
+/(system_ext|system/system_ext)/bin/backup_ota_log\.sh    u:object_r:backup_ota_log_exec:s0

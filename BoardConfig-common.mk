@@ -192,6 +192,9 @@ SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/private $(MALIBU_PAT
 SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS += $(MALIBU_PATH)/sepolicy/public
 
 SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += hardware/google/pixel-sepolicy/common/system_ext
+SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS += hardware/google/pixel-sepolicy/turbo_adapter/public
+SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += hardware/google/pixel-sepolicy/turbo_adapter/private
+BOARD_VENDOR_SEPOLICY_DIRS += hardware/google/pixel-sepolicy/turbo_adapter/vendor
 
 # Reverse wireless charging
 SOONG_CONFIG_NAMESPACES += lineage_powershare
@@ -243,3 +246,4 @@ BOARD_PACK_RADIOIMAGES += vendor_kernel_boot.img
 endif
 
 include $(MALIBU_PATH)/wifi/BoardConfig-wifi.mk
+TARGET_SYSTEM_EXT_PROP += $(wildcard $(DEVICE_PATH)/system_ext.prop)

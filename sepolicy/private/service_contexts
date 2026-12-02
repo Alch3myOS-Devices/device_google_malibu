@@ -1,1 +1,1 @@
-google.android.sconed.ISconeNetDaemon    u:object_r:sconed_service:s0
+google.android.sconed.ISconeNetDaemon    u:object_r:scone_aidl_service:s0

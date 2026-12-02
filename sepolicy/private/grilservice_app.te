@@ -3,5 +3,5 @@ app_domain(grilservice_app)
 net_domain(grilservice_app)
 
 # SCONE network agent: per-network TCP stats from sconed
-allow grilservice_app sconed_service:service_manager find;
+allow grilservice_app scone_aidl_service:service_manager find;
 binder_call(grilservice_app, sconed)

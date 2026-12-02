@@ -29,3 +29,12 @@ bluetooth.leaudio.dual_bidirection_swb.supported=true
 ro.bluetooth.leaudio_broadcast_switcher.supported=true
 ro.bluetooth.leaudio_offload.supported=true
 ro.bluetooth.leaudio_switcher.supported=true
+
+# Camera extensions & social media parity
+ro.camera.default_app_social_media_parity_enabled=true
+ro.vendor.camera.extensions.package=com.google.android.apps.camera.services
+
+# Charging telemetry
+charging_string.apply_lotx=true
+charging_string.apply_v2=true
+persist.vendor.testing_battery_profile=2

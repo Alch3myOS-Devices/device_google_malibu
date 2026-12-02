@@ -1,13 +1,19 @@
-type sconed, domain, coredomain;
+# SCONE's network daemon, /system_ext/bin/sconed: per-network TCP stats for grilservice's
+# network agent. Stock's rules (gs-common scone_net_agent), plus the capabilities and
+# /proc/net reads it needed here.
+typeattribute sconed coredomain;
 type sconed_exec, exec_type, file_type, system_file_type;
-type sconed_service, service_manager_type;
 
 init_daemon_domain(sconed)
 net_domain(sconed)
 binder_use(sconed)
-add_service(sconed, sconed_service)
+add_service(sconed, scone_aidl_service)
 binder_call(sconed, grilservice_app)
 
-allow sconed self:global_capability_class_set { net_admin net_raw };
 allow sconed self:netlink_tcpdiag_socket { create_socket_perms_no_ioctl nlmsg_read };
+allow sconed self:global_capability_class_set { net_admin net_raw };
 allow sconed proc_net_type:file r_file_perms;
+
+# Stock runs netutils' wrappers from it.
+domain_auto_trans(sconed, netutils_wrapper_exec, netutils_wrapper)
+allow netutils_wrapper sconed:fd use;
