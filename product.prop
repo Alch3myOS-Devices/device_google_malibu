@@ -21,6 +21,7 @@ bluetooth.profile.sap.server.enabled=true
 bluetooth.profile.vcp.controller.enabled=true
 
 # Bluetooth Core & LE Audio
+bluetooth.hci.timeout_milliseconds=5000
 bluetooth.core.le.dsa_transport_preference=iso-sw,le-acl
 bluetooth.core.le.rpa_offload=true
 bluetooth.core.le_audio.codec_extension_aidl.enabled=true
